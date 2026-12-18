@@ -1,5 +1,7 @@
 = Changelog
 
+See also: https://docs.antora-supplemental.org/home/changelog/[Antora Supplemental Combined Changelog^].
+
 == [0.2.12] - 2026-10-20
 
 === Changed

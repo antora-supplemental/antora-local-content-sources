@@ -121,7 +121,11 @@ test('confirm env bypass wins over a desktop session', () => {
 
 test('confirmSearchPreflight respects env bypass', () => {
   const prev = process.env.ANTORA_LOCAL_SOURCES_CONFIRM_SEARCH
+  const prevCi = process.env.CI
+  const prevGha = process.env.GITHUB_ACTIONS
   try {
+    delete process.env.CI
+    delete process.env.GITHUB_ACTIONS
     process.env.ANTORA_LOCAL_SOURCES_CONFIRM_SEARCH = 'yes'
     assert.equal(confirmSearchPreflight({}), 'yes')
     process.env.ANTORA_LOCAL_SOURCES_CONFIRM_SEARCH = 'no'
@@ -129,5 +133,9 @@ test('confirmSearchPreflight respects env bypass', () => {
   } finally {
     if (prev === undefined) delete process.env.ANTORA_LOCAL_SOURCES_CONFIRM_SEARCH
     else process.env.ANTORA_LOCAL_SOURCES_CONFIRM_SEARCH = prev
+    if (prevCi === undefined) delete process.env.CI
+    else process.env.CI = prevCi
+    if (prevGha === undefined) delete process.env.GITHUB_ACTIONS
+    else process.env.GITHUB_ACTIONS = prevGha
   }
 })

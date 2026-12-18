@@ -33,9 +33,10 @@ function gitRepo (dir) {
 }
 
 test('dedicated folder follows the hive of the playbook', () => {
-  const playbook = 'C:\\code\\github.com\\dev-centr\\docs'
+  const hive = process.platform === 'win32' ? 'C:\\code' : '/code'
+  const playbook = path.join(hive, 'github.com', 'dev-centr', 'docs')
   const dest = dedicatedRepoDir(playbook, url, {})
-  assert.equal(dest, path.join('C:\\code', 'github.com', 'example', 'widget'))
+  assert.equal(dest, path.join(hive, 'github.com', 'example', 'widget'))
 })
 
 test('acquire refuses a non-empty directory that is not this repo', () => {

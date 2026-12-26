@@ -2,6 +2,12 @@
 
 See also: https://docs.antora-supplemental.org/home/changelog/[Antora Supplemental Combined Changelog^].
 
+== Unreleased
+
+=== Changed
+
+* Hive discovery and clone-path messages read `CODE_ROOT` only.
+
 == [0.2.12] - 2026-10-20
 
 === Changed

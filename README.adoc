@@ -4,7 +4,7 @@ Antora extension that rewrites *remote* `content.sources` URLs to local git chec
 
 == Why
 
-Committed `antora-playbook-local.yml` files assume a fixed sibling folder layout (`../devcentr`, …). That breaks when clones live under `%code%/github.com/...` or other hive layouts. This extension keeps **one** committed playbook (`antora-playbook.yml` with GitHub URLs) and resolves locals at build time.
+Committed `antora-playbook-local.yml` files assume a fixed sibling folder layout (`../devcentr`, …). That breaks when clones live under `%CODE_ROOT%/github.com/...` or other hive layouts. This extension keeps **one** committed playbook (`antora-playbook.yml` with GitHub URLs) and resolves locals at build time.
 
 == Marker file (per content repo)
 
